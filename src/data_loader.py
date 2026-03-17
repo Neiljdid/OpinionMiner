@@ -8,7 +8,7 @@ def load_dataset(sample_size=None):
     Downloads and loads the Twitter US Airline Sentiment Dataset.
     Contains sentiments: positive, negative, neutral.
     """
-    url = "https://raw.githubusercontent.com/kolaveridi/kaggle-Twitter-US-Airline-Sentiment-/master/Tweets.csv"
+    url = "https://raw.githubusercontent.com/satyajeetkrjha/kaggle-Twitter-US-Airline-Sentiment-/master/Tweets.csv"
     logger.info(f"Downloading dataset from {url}")
     try:
         df = pd.read_csv(url)
