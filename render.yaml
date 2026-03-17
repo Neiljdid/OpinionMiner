@@ -1,0 +1,26 @@
+services:
+  # FastAPI Backend Service
+  - type: web
+    name: sentiment-analysis-api
+    env: python
+    buildCommand: "pip install -r requirements.txt && python -c \"import nltk; [nltk.download(x) for x in ['stopwords', 'wordnet', 'punkt', 'punkt_tab']]\" && python -m src.train" # Trains the model during build if not already trained
+    startCommand: "uvicorn api.main:app --host 0.0.0.0 --port $PORT"
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.10.0
+
+  # Streamlit Frontend Service
+  - type: web
+    name: sentiment-analysis-ui
+    env: python
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "streamlit run app/main.py --server.port $PORT --server.address 0.0.0.0"
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.10.0
+      - key: API_URL
+        fromService:
+          type: web
+          name: sentiment-analysis-api
+          envVarKey: RENDER_EXTERNAL_URL
+        # We append the /predict path for the frontend
